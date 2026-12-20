@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="rating" content="adult"><meta name="RATING" content="RTA-5042-1996-1400-1577-RTA">
+<title>Leaving Pornindex…</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b0b10;color:#f5f5f7;text-align:center;padding:60px 20px}a{color:#ff7ab0}</style>
+</head><body>
+<p id="msg">Taking you to the source site…</p>
+<script>
+// Link-out redirector, like analgalore's /out/?l=... but allowlisted so
+// nobody can use this domain as an open redirect to phishing sites.
+const ALLOWED = new Set(['eporner.com','www.eporner.com','pornhub.com','www.pornhub.com','xvideos.com','www.xvideos.com','xhamster.com','www.xhamster.com','redtube.com','www.redtube.com','youporn.com','www.youporn.com','tube8.com','www.tube8.com']);
+const target = new URLSearchParams(location.search).get('l') || '';
+try {
+  const u = new URL(target);
+  if (u.protocol === 'https:' && ALLOWED.has(u.hostname)) {
+    location.replace(u.href);
+  } else { throw new Error('blocked'); }
+} catch (e) {
+  document.getElementById('msg').innerHTML =
+    'That link is not allowed. <a href="index.html">Back to Pornindex</a>';
+}
+</script>
+</body></html>
