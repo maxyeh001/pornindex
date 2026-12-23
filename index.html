@@ -230,7 +230,7 @@ async function loadRow(id,order){
  }catch(e){}
 }
 setTimeout(()=>{loadRow('best-row','top-rated');loadRow('hot-row','most-popular');loadRow('recent-row','latest')},300);
-async function run(query,p,reset){try{const _ch=await (await fetch('channels.json')).json();const _m=(_ch.channels||_ch).find(c=>(c.name||c).toLowerCase()===query.trim().toLowerCase());if(_m){location.href='channel.html?c='+encodeURIComponent(_m.name||_m);return}}catch(e){}try{history.replaceState(null,'','index.html?q='+encodeURIComponent(query)+(p>1?'&page='+p:''))}catch(e){}
+async function run(query,p,reset){if(/backroom/i.test(query)){location.href='backroom-casting-couch.html';return}try{const _ch=await (await fetch('channels.json')).json();const _m=(_ch.channels||_ch).find(c=>(c.name||c).toLowerCase()===query.trim().toLowerCase());if(_m){location.href='channel.html?c='+encodeURIComponent(_m.name||_m);return}}catch(e){}try{history.replaceState(null,'','index.html?q='+encodeURIComponent(query)+(p>1?'&page='+p:''))}catch(e){}
   currentQuery=query;page=p;document.querySelectorAll('.home-sec').forEach(s=>s.style.display=query?'none':'');
   if(reset)document.getElementById('videos').scrollIntoView({behavior:'smooth',block:'start'});
   if(reset){$('#grid').innerHTML=''}
