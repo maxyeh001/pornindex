@@ -134,7 +134,7 @@ async function renderPlaylists(names){
     const d=await (await fetch('https://www.eporner.com/api/v2/video/id/?id='+id+'&fields=categories,pornstars,quality&format=json')).json();
     const v=Array.isArray(d)?d[0]:d;
     if(!v||!v.title)return;
-    title=v.title;document.title=title+' — Pornindex';
+    if(!params.get('t'))title=v.title;document.title=title+' — Pornindex';
     $('#t').firstChild.textContent=title+' ';
     $('#rel-title').textContent=title;
     const mins=Math.round((v.length_sec||0)/60);
