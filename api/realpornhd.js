@@ -6,6 +6,6 @@ module.exports=async(req,res)=>{
   const q=(req.query.search||'').toLowerCase();const words=q.split(/\s+/).filter(Boolean);
   let vs=cache.filter(v=>!words.length||words.every(w=>((v.title||'')+' '+(v.categories||'')+' '+(v.models||'')).toLowerCase().includes(w)));
   if(!vs.length&&words.length)vs=cache.filter(v=>words.some(w=>((v.title||'')+' '+(v.categories||'')).toLowerCase().includes(w)));
-  res.json({videos:vs.slice(0,100).map(v=>({id:v.id,slug:(v.video_url||'').split('/').pop(),title:v.title,thumb:v.thumbnail_url,duration:v.duration,hd:v.hd,models:v.models}))});
+  vs.sort((a,b)=>{const s=v=>words.reduce((x,w)=>x+((v.title||'').toLowerCase().includes(w)?10:0),0);return s(b)-s(a)});res.json({videos:vs.slice(0,100).map(v=>({id:v.id,slug:(v.video_url||'').split('/').pop(),title:v.title,thumb:v.thumbnail_url,duration:v.duration,hd:v.hd,models:v.models}))});
  }catch(e){res.status(500).json({videos:[]})}
 };
