@@ -291,7 +291,7 @@ async function run(query,p,reset){if(/backroom/i.test(query)){location.href='bac
           const bd=await (await fetch('/api/search?'+bp)).json();
           if(bd.total_count)totalPages=Math.max(totalPages,Math.ceil(bd.total_count/per));
           const have=new Set((data.videos||[]).map(v=>v.id));
-          data.videos=[...(data.videos||[]),...(bd.videos||[]).filter(v=>!have.has(v.id))];
+          const _exact=(data.videos||[]),_loose=(bd.videos||[]).filter(v=>!have.has(v.id));if($('#f-sort').value==='relevance'){const _all=_qw.map(w=>w.toLowerCase());const _score=v=>{const t=((v.title||'')+' '+(v.keywords||'')).toLowerCase();return _all.filter(w=>t.includes(w)).length};_exact.sort((a,b)=>_score(b)-_score(a))}data.videos=[..._exact,..._loose];
         }catch(e){}
       }
       const minDur=Math.max(+($('#f-dur').value||0),durMin),vr=$('#f-vr').value;
