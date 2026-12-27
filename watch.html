@@ -158,7 +158,7 @@ const bad=/\b(teen|underage|schoolgirl)\b/i;
     const cats=(v.categories||[]).filter(c=>!bad.test(c.name));
     const pls=[...(v.pornstars||[]).map(s=>s.name),...cats.map(c=>c.name)].slice(0,4);
     if(pls.length)renderPlaylists(pls);
-    if(v.keywords)q=v.keywords.split(',').slice(0,3).join(' ');
+    q=(v.title||title).replace(/[^a-zA-Z ]/g,' ').split(/\s+/).filter(w=>w.length>2).slice(0,4).join(' ')||q;
     loadRelated(1);
   }catch(e){loadRelated(1)}
 })();
