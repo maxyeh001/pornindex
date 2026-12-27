@@ -92,6 +92,7 @@ const xv=(params.get('xv')||'').replace(/[^0-9]/g,'');
 const pt=(params.get('pt')||'').replace(/[^0-9]/g,'');
 const xh=(params.get('xh')||'').replace(/[^0-9]/g,'');
 const tn=(params.get('tn')||'').replace(/[^0-9]/g,'');
+const rp=(params.get('rp')||'').replace(/[^a-zA-Z0-9-]/g,'');
 const ph=(params.get('ph')||'').replace(/[^a-zA-Z0-9]/g,'');
 if(id)$('#frame').src='https://www.eporner.com/embed/'+id+'/';
 else if(rt){const pl=document.querySelector('.player');pl.classList.add('rt');
@@ -102,6 +103,7 @@ else if(xv)$('#frame').src='https://www.xvideos.com/embedframe/'+xv;
 else if(pt)$('#frame').src='https://www.porntrex.com/embed/'+pt;
 else if(xh)$('#frame').src='https://xhamster.com/xembed.php?video='+xh;
 else if(tn)$('#frame').src='https://player.tnaflix.com/video/'+tn;
+else if(rp)$('#frame').src='https://realpornhd.com/embed/'+rp;
 else if(ph)$('#frame').src='https://www.pornhub.com/embed/'+ph;
 
 async function renderPlaylists(names){
