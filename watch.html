@@ -165,6 +165,8 @@ const bad=/\b(teen|underage|schoolgirl)\b/i;
 function qbadge(v){return ''}
 async function loadRelated(pg){
   relPage=pg;
+  if(id&&pg===1){try{const rd=await (await fetch('/api/related?id='+id)).json();if(rd.videos&&rd.videos.length){$('#grid').innerHTML=rd.videos.map(v=>'<a class="card" href="watch.html?v='+v.id+'&t='+encodeURIComponent(v.title)+'"><div class="thumb"><img loading="lazy" src="'+esc((v.default_thumb||{}).src||'')+'"><span class="dur">'+esc(v.length_min||'')+'</span></div><div class="meta"><div class="title">'+esc(v.title)+'</div><div class="sub">★ '+esc(v.rate||'')+' · 👁 '+Number(v.views||0).toLocaleString()+'</div></div></a>').join('');return}}catch(e){}}
+  
   if(rt){
     try{
       const words=q.replace(/[^a-zA-Z ]/g,' ').split(/\s+/).filter(w=>w.length>3);
